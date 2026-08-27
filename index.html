@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>iPhone 连点器速度测试</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header><h1>iPhone 连点器 / 自动点击器速度测试</h1><p class="subtitle">仅被动记录本网页实际收到的独立触摸开始事件。</p></header>
+    <section class="metrics" aria-label="实时统计">
+      <div class="metric"><strong id="metric-count">0</strong><span>累计有效点击</span></div><div class="metric"><strong id="metric-recent">0</strong><span>最近 1 秒 CPS</span></div><div class="metric"><strong id="metric-average">0.0</strong><span>当前平均 CPS</span></div>
+      <div class="metric"><strong id="metric-peak">0</strong><span>峰值 CPS（滑动 1 秒）</span></div><div class="metric"><strong id="metric-avgInterval">—</strong><span>平均间隔</span></div><div class="metric"><strong id="metric-minInterval">—</strong><span>最短间隔</span></div>
+      <div class="metric"><strong id="metric-maxInterval">—</strong><span>最长间隔</span></div><div class="metric"><strong id="metric-elapsed">0.00 s</strong><span>实际测试持续时间</span></div><div class="metric"><strong id="metric-achievement">0.0%</strong><span>50 CPS 达成率</span></div>
+    </section>
+    <section class="controls" aria-label="测试控制"><select id="durationSelect" aria-label="测试时长"><option value="5">5 秒</option><option value="10" selected>10 秒</option><option value="30">30 秒</option><option value="0">不限时</option></select><button id="startButton" type="button">开始测试</button><button id="stopButton" type="button" disabled>停止测试</button><button id="clearButton" type="button">清零</button></section>
+    <section id="testArea" class="test-area" aria-label="触摸测速区域"><div><div class="tap-label">点击这里测速</div><div id="status">等待开始测试</div></div></section>
+    <section class="actions"><button id="exportButton" class="secondary" type="button">导出 CSV</button><button id="copyButton" class="secondary" type="button">复制测试报告</button></section>
+    <textarea id="manualCopy" hidden aria-label="手动复制测试报告"></textarea>
+    <section id="report" class="report" hidden><h2>测试结束报告</h2><pre id="reportSummary"></pre><table><thead><tr><th>interval 区间</th><th>次数</th><th>占比</th></tr></thead><tbody id="distributionBody"></tbody></table></section>
+    <details><summary>技术信息</summary><dl class="tech"><dt>User Agent</dt><dd id="ua"></dd><dt>Pointer Events</dt><dd id="pointerSupport"></dd><dt>Touch Events</dt><dd id="touchSupport"></dd><dt>屏幕刷新率</dt><dd>无法可靠读取</dd><dt>当前采集方式</dt><dd id="source"></dd></dl></details>
+  </main>
+  <script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>
